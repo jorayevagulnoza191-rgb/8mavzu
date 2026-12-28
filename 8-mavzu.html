@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>8-mavzu. Takrorlash</title>
+<style>
+:root{color-scheme:light;--blue:#123f8c;--deep:#0b2c66;--ink:#10203f;--red:#c8202f;--ok:#0b6b3a;--dim:#1450b4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:#fff;font:600 18px/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,button{font-family:"Baloo 2","Nunito Sans",system-ui,sans-serif}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:25px;line-height:1.2;margin:0;font-weight:800}
+p{margin:0}
+button{font-size:18px;font-weight:700;min-height:46px;border:0;border-radius:12px;padding:8px 18px;cursor:pointer;background:#fff;color:var(--ink);touch-action:manipulation}
+button:focus-visible,[data-k]:focus-visible{outline:4px solid #ffd34d;outline-offset:2px}
+button:active{transform:scale(.97)}button:disabled{cursor:default}
+[hidden]{display:none!important}
+header{padding:18px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;max-width:1400px;margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+nav button{background:var(--deep);color:#fff}
+nav button[aria-pressed=true]{background:#fff;color:var(--deep)}
+#qr{padding:6px;width:88px;height:88px;border-radius:10px}#qr svg,#big svg{display:block;width:100%;height:100%}
+#big{position:fixed;inset:0;background:#fff;display:grid;place-items:center;z-index:9;border-radius:0;width:100%}
+#big svg{width:min(80vw,80vh);height:min(80vw,80vh)}
+#nums{max-width:1400px;margin:auto;padding:0 max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:6px}
+#nums button{width:48px;padding:0;background:var(--deep);color:#fff}
+#nums .ok{background:var(--ok)}#nums button[aria-pressed=true]{background:#fff;color:var(--deep)}#nums .ok[aria-pressed=true]{box-shadow:inset 0 -6px var(--ok)}
+main{padding:0 max(4vw,16px) 30px;max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+.sheet{background:#fff;color:var(--ink);border-radius:20px;padding:18px}
+#dr{display:block;width:100%;height:min(58vh,600px);user-select:none;-webkit-user-select:none}
+#shart{margin-top:12px;font-size:20px}
+#side{background:var(--deep);border-radius:20px;padding:20px;display:grid;gap:14px}
+#fb{min-height:86px;border-radius:12px;padding:12px 14px;background:#1b3f80}
+#fb.g{background:var(--ok)}#fb.b{background:#a51825}
+#act{display:flex;flex-wrap:wrap;gap:8px}
+#nx{background:#ffd34d}
+#opts{display:grid;gap:9px}
+#opts button{display:flex;align-items:center;gap:12px;text-align:left;font-size:19px;line-height:1.25;padding:10px 14px}
+#opts.two{grid-template-columns:1fr 1fr}#opts.two button{justify-content:center;font-size:26px}
+#opts svg{width:130px;height:20px;flex:none}
+#opts .good{background:#c9f0d8}#opts .bad{background:#f6c9ce}
+#opts i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+#opts i:empty{background:#d3ddf0}
+[data-k]{cursor:pointer}
+.h{fill:none;stroke:transparent;pointer-events:all}
+@media(hover:hover){#dr:not(.fin) [data-k]:hover{opacity:.55}}
+main.y #fb{order:-1;min-height:62px}main.y #ttl{order:-2}
+.new{animation:n 1.4s ease-out 2}@keyframes n{0%,60%{filter:drop-shadow(0 0 2.5px #0b9b4e)}100%{filter:none}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#dr{height:auto;max-height:62vh}.sheet{padding:12px}#fb{min-height:0}nav{flex-basis:100%;order:3}h1{flex:1}nav button{font-size:15px;padding:8px 10px}nav{gap:6px}main.y .sheet{position:sticky;top:0;z-index:3;padding:8px 12px;box-shadow:0 6px 18px #0007}main.y #dr{height:34vh}main.y #fb{display:none}main.y #shart{font-size:15px;line-height:1.3;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>8-mavzu. Takrorlash</h1>
+  <nav><button data-g="0">Xatoni toping</button><button data-g="1">Nima yetishmaydi?</button><button data-g="2">Yasash tartibi</button></nav>
+  <button id="qr" aria-label="QR kodni kattalashtirish"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#0b2c66" d="M2 2.5h7m2 0h2m1 0h1m3 0h1m2 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h2m2 0h3m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h4m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h5m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h2m1 0h1m2 0h2m1 0h1m-25 1h1m1 0h5m3 0h1m2 0h1m3 0h1m4 0h1m3 0h5m-31 1h3m6 0h1m2 0h2m2 0h5m1 0h2m2 0h2m1 0h4m-33 1h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h3m1 0h2m7 0h1m1 0h1m1 0h2m-32 1h3m1 0h2m2 0h1m2 0h3m4 0h4m2 0h2m2 0h4m-31 1h4m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-28 1h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h5m2 0h1m2 0h4m-31 1h1m2 0h2m1 0h1m1 0h2m1 0h4m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m-29 1h2m2 0h1m1 0h8m3 0h2m3 0h2m1 0h3m-31 1h1m2 0h2m1 0h1m7 0h1m1 0h4m2 0h4m1 0h2m3 0h1m-33 1h1m1 0h1m4 0h2m1 0h2m2 0h1m1 0h1m2 0h3m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h2m2 0h1m1 0h2m1 0h2m4 0h2m4 0h2m1 0h5m1 0h2m-32 1h1m2 0h3m2 0h1m3 0h1m2 0h2m3 0h13m-33 1h1m2 0h1m2 0h1m2 0h1m2 0h3m2 0h3m4 0h1m2 0h3m1 0h1m-32 1h1m4 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h4m1 0h1m2 0h2m4 0h1m-33 1h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m2 0h1m1 0h2m2 0h1m1 0h3m1 0h2m-32 1h1m3 0h1m2 0h2m2 0h1m1 0h1m1 0h2m3 0h3m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h4m2 0h1m1 0h2m1 0h3m2 0h8m1 0h2m-25 1h1m2 0h2m4 0h1m1 0h2m2 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h1m1 0h6m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h5m2 0h1m1 0h5m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h4m6 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h4m1 0h3m1 0h1m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h1m3 0h2m2 0h2m1 0h2m-31 1h1m5 0h1m2 0h1m5 0h1m5 0h3m1 0h2m1 0h3m-31 1h7m1 0h1m2 0h1m1 0h1m2 0h5m1 0h1m1 0h4m3 0h1"/></svg></button>
+</header>
+<div id="nums"></div>
+<main>
+  <section class="sheet"><svg id="dr" role="group" aria-label="Chizma"></svg><p id="shart"></p></section>
+  <section id="side">
+    <h2 id="ttl"></h2>
+    <div id="opts"></div>
+    <p id="fb" aria-live="polite"></p>
+    <div id="act"><button id="hint">Yordam</button><button id="again">Qaytadan</button><button id="nx">Keyingisi</button></div>
+  </section>
+</main>
+<button id="big" hidden aria-label="Yopish"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#0b2c66" d="M2 2.5h7m2 0h2m1 0h1m3 0h1m2 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h2m2 0h3m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h4m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h5m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h2m1 0h1m2 0h2m1 0h1m-25 1h1m1 0h5m3 0h1m2 0h1m3 0h1m4 0h1m3 0h5m-31 1h3m6 0h1m2 0h2m2 0h5m1 0h2m2 0h2m1 0h4m-33 1h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h3m1 0h2m7 0h1m1 0h1m1 0h2m-32 1h3m1 0h2m2 0h1m2 0h3m4 0h4m2 0h2m2 0h4m-31 1h4m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-28 1h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h5m2 0h1m2 0h4m-31 1h1m2 0h2m1 0h1m1 0h2m1 0h4m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m-29 1h2m2 0h1m1 0h8m3 0h2m3 0h2m1 0h3m-31 1h1m2 0h2m1 0h1m7 0h1m1 0h4m2 0h4m1 0h2m3 0h1m-33 1h1m1 0h1m4 0h2m1 0h2m2 0h1m1 0h1m2 0h3m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h2m2 0h1m1 0h2m1 0h2m4 0h2m4 0h2m1 0h5m1 0h2m-32 1h1m2 0h3m2 0h1m3 0h1m2 0h2m3 0h13m-33 1h1m2 0h1m2 0h1m2 0h1m2 0h3m2 0h3m4 0h1m2 0h3m1 0h1m-32 1h1m4 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h4m1 0h1m2 0h2m4 0h1m-33 1h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m2 0h1m1 0h2m2 0h1m1 0h3m1 0h2m-32 1h1m3 0h1m2 0h2m2 0h1m1 0h1m1 0h2m3 0h3m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h4m2 0h1m1 0h2m1 0h3m2 0h8m1 0h2m-25 1h1m2 0h2m4 0h1m1 0h2m2 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h1m1 0h6m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h5m2 0h1m1 0h5m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h4m6 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h4m1 0h3m1 0h1m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h1m3 0h2m2 0h2m1 0h2m-31 1h1m5 0h1m2 0h1m5 0h1m5 0h3m1 0h2m1 0h3m-31 1h7m1 0h1m2 0h1m1 0h1m2 0h5m1 0h1m1 0h4m3 0h1"/></svg></button>
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)},U=1,INK="#10203f",DIM="#1450b4";
+/* ---------- chizma elementlari (mm) ---------- */
+var ST={K:[1,""],T:[.35,""],S:[.5,"4 1.6"],O:[.4,"10 1.5 1 1.5"],F:[.4,"10 1.2 .8 1.2 .8 1.2"],D:[.32,""],W:[.4,""]};
+function sty(k,off){var s=ST[k],d=s[1]&&s[1].split(" ").map(function(v){return v*U}).join(" ");
+ return 'fill="none" stroke="'+(k==="D"?DIM:INK)+'" stroke-width="'+s[0]*U+'"'+(d?' stroke-dasharray="'+d+'"'+(off!=null?' stroke-dashoffset="'+off+'"':''):' stroke-linecap="round"')+' stroke-linejoin="round"'}
+function pa(d,k,off){return '<path d="'+d+'" '+sty(k,off)+'/><path class="h" d="'+d+'" stroke-width="'+5.5*U+'"/>'}
+function ln(a,b,c,d,k){return pa("M"+a+" "+b+"L"+c+" "+d,k||"K")}
+/* o'q: markazda shtrix o'rtasi turadi */
+function ax(a,b,c,d,f){var L=Math.hypot(c-a,d-b)*(f==null?.5:f);return pa("M"+a+" "+b+"L"+c+" "+d,"O",(5-L/U+1400)%14*U)}
+function rc(x,y,w,h,k){return pa("M"+x+" "+y+"h"+w+"v"+h+"h"+-w+"z",k||"K")}
+function ci(x,y,r,k){return pa("M"+(x-r)+" "+y+"a"+r+" "+r+" 0 1 1 "+2*r+" 0a"+r+" "+r+" 0 1 1 "+-2*r+" 0",k||"K")}
+function tx(x,y,s,o){o=o||{};var z=(o.z||5.4)*U,w=String(s).length*z*.56;
+ var r=o.r?' transform="rotate('+o.r+' '+x+' '+y+')"':'';
+ return '<g'+r+'><text x="'+x+'" y="'+y+'" font-size="'+z+'" text-anchor="'+(o.a||"middle")+'" fill="'+(o.c||DIM)+'" font-style="italic" font-family="Arial,sans-serif" stroke="none">'+s+'</text><rect class="h" x="'+(x-(o.a==="start"?0:w/2)-U)+'" y="'+(y-z)+'" width="'+(w+2*U)+'" height="'+z*1.3+'"/></g>'}
+function ar(x,y,an){return '<path d="M0 0L-4 .75V-.75z" fill="'+DIM+'" transform="translate('+x+' '+y+') rotate('+an+') scale('+U+')"/>'}
+/* gorizontal o'lcham: x1..x2, y o'lcham chizig'i, e1/e2 chiqarish boshlanishi */
+function dh(x1,x2,y,e1,e2,s,k){e2=e2==null?e1:e2;var g=y>e1?2.5*U:-2.5*U;return ln(x1,e1,x1,y+g,"D")+ln(x2,e2,x2,y+g,"D")+ln(x1,y,x2,y,k||"D")+ar(x1,y,180)+ar(x2,y,0)+tx((x1+x2)/2,y-1.4*U,s)}
+function dv(y1,y2,x,e,s){var g=x>e?2.5*U:-2.5*U;return ln(e,y1,x+g,y1,"D")+ln(e,y2,x+g,y2,"D")+ln(x,y1,x,y2,"D")+ar(x,y1,-90)+ar(x,y2,90)+tx(x-1.4*U,(y1+y2)/2,s,{r:-90})}
+/* diametr: markazdan o'tuvchi chiziq + tokcha */
+function dia(x,y,r,an,out,s,w){var a=an*Math.PI/180,c=Math.cos(a),q=Math.sin(a),X=x+c*out,Y=y+q*out;w=w||16;return ln(x-c*r,y-q*r,X,Y,"D")+ln(X,Y,X+w,Y,"D")+ar(x-c*r,y-q*r,an+180)+ar(x+c*r,y+q*r,an)+tx(X+w/2,Y-1.4,s)}
+function rad(x,y,r,an,s){var a=an*Math.PI/180,c=Math.cos(a),q=Math.sin(a),X=x+c*(r+14),Y=y+q*(r+14);return ln(X,Y,x+c*r,y+q*r,"D")+ar(x+c*r,y+q*r,an+180)+ln(X,Y,X+15,Y,"D")+tx(X+8,Y-1.4,s)}
+function qm(x,y,z){z=(z||6)*U;return '<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="#ffd34d" stroke="#c8202f" stroke-width="'+.6*U+'"/><text x="'+x+'" y="'+(y+z*.42)+'" font-size="'+z*1.25+'" font-weight="800" text-anchor="middle" fill="#c8202f" font-family="Arial">?</text>'}
+function nu(x,y,s,dx,dy){return '<circle cx="'+x+'" cy="'+y+'" r="'+1.1*U+'" fill="#c8202f"/>'+tx(x+(dx||0),y+(dy||0),s,{c:"#c8202f",z:6})}
+function ht(x,y,w,h){return '<rect class="h" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'}
+function pol(cx,cy,r,a){a=a*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+/* harflar: d=1 birlikda, balandlik 10 */
+var HF={C:[6,"M5.5 2.6V2.4A1.9 1.9 0 0 0 3.6 .5H2.4A1.9 1.9 0 0 0 .5 2.4V7.6A1.9 1.9 0 0 0 2.4 9.5H3.6A1.9 1.9 0 0 0 5.5 7.6V7.4"],H:[6,"M.5 .5V9.5M5.5 .5V9.5M.5 5H5.5"],I:[1,"M.5 .5V9.5"],Z:[6,"M.5 .5H5.5L.5 9.5H5.5"],M:[7,"M.5 9.5V.5L3.5 6L6.5 .5V9.5"],A:[7,"M.5 9.5L3.5 .5L6.5 9.5M1.5 6.8H5.5"]};
+function harf(c,x,y,d,sk){var f=HF[c];return '<g transform="translate('+x+' '+y+') skewX('+(sk?-15:0)+') translate(0 '+-10*d+') scale('+d+')"><path d="'+f[1]+'" fill="none" stroke="'+INK+'" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect class="h" x="-.5" y="0" width="'+(f[0]+1)+'" height="10"/></g>'}
+function shtamp(x,y,o){var t=function(a,b,s,z){return tx(x+a,y+b,s,{c:INK,z:(z||3.6)/U*(o.k||1)})},G=o.G||function(k,s){return s},f=function(a,b,w,h){return ht(x+a,y+b,w,h)};
+ var s=pa("M"+x+" "+y+"h145v22h-145zM"+x+" "+(y+7)+"h70M"+x+" "+(y+14)+"h145M"+(x+25)+" "+y+"v14M"+(x+55)+" "+y+"v14M"+(x+70)+" "+y+"v22M"+(x+105)+" "+(y+14)+"v8M"+(x+125)+" "+(y+14)+"v8",o.st||"K").replace(/<path class="h"[^>]*>/,"");
+ if(o.bosh)return s;
+ return s+G("kim",t(12.5,5,"Chizdi")+t(12.5,12,"Tekshirdi")+t(40,5,"Karimov A.")+t(40,12,"Joʻrayeva G.")+t(62.5,5,"10.11",3.2)+t(62.5,12,"12.11",3.2)+f(0,0,70,14))+G("mak",t(35,19.6,"38-maktab, 8-sinf")+f(0,14,70,8))+G("nom",t(107.5,9.2,"PLASTINA",6)+f(70,0,75,14))+G("mat",t(87.5,19.6,"Poʻlat")+f(70,14,35,8))+G("mas",(o.q?qm(x+115,y+18,3.2):t(115,19.6,o.m))+f(105,14,20,8))+G("raq",t(135,19.6,"№ 3")+f(125,14,20,8))}
+var VB="0 0 160 100";
+var LINE={K:["Asosiy tutash yoʻgʻon","M2 10H128"],S:["Shtrix","M2 10H128"],O:["Shtrix-punktir","M2 10H128"],W:["Tutash toʻlqin","M2 10c8-9 13-9 21 0s13 9 21 0 13-9 21 0 13 9 21 0 13-9 21 0 13 9 21 0"],F:["Ikki nuqtali shtrix-punktir","M2 10H128"],D:["Ingichka tutash","M2 10H128"]};
+function lsvg(k){var s=ST[k],d=s[1]&&s[1].split(" ").map(function(v){return v*2.2}).join(" ");return '<svg viewBox="0 0 130 20" aria-hidden="true"><path d="'+LINE[k][1]+'" fill="none" stroke="'+INK+'" stroke-width="'+s[0]*4+'" stroke-dasharray="'+d+'"/></svg>'}
+
+/* ================= 1. XATONI TOPING ================= */
+var X1=[
+{t:"Simmetrik plastina",s:"Oʻrtasida teshigi bor plastina chizilgan. Bitta chiziq notoʻgʻri turda chizilgan. Shu chiziqni bosing.",y:"Har bir chiziqqa qarang: u nimani bildiradi? Detalning chetinimi, oʻrtasinimi yoki oʻlchaminimi?",
+ d:function(f,G){return G("k",rc(45,18,70,54))+G("a",ci(80,45,13))+G("g",ax(39,45,121,45))+G("oq",f.oq?ax(80,12,80,78):ln(80,12,80,78,"K"))+G("o",dh(45,115,86,72,72,"70"))+G("v",dv(18,72,33,45,"54"))},
+ x:{oq:"Bu simmetriya oʻqi. U detalning qirrasi emas, shuning uchun shtrix-punktir chiziq bilan chiziladi. Yoʻgʻon chizilsa, usta uni qirra deb oʻqiydi."},
+ o:{k:"Kontur toʻgʻri: koʻrinadigan chet asosiy tutash yoʻgʻon chiziq bilan chiziladi.",a:"Teshikning koʻrinadigan cheti ham yoʻgʻon chiziladi. Bu joyi toʻgʻri.",g:"Bu oʻq shtrix-punktir, toʻgʻri chizilgan. Ikkinchi oʻq bilan solishtiring.",o:"Oʻlcham chizigʻi ingichka, joyi ham toʻgʻri.",v:"Oʻlcham chizigʻi ingichka, joyi ham toʻgʻri."}},
+{t:"Taxtacha oʻlchamlari",s:"Taxtachaga oʻlchamlar qoʻyilgan. Yozuvlardan biri qoidaga mos emas. Shu yozuvni bosing.",y:"Uchta oʻlcham yozuvini bir-biri bilan solishtiring. Qaysi birida ortiqcha narsa bor?",
+ d:function(f,G){return G("k",pa("M38 20H118V72H90V52H66V72H38z","K"))+G("oq",ax(78,14,78,58))+G("a",dh(66,90,79,72,72,"24"))+G("v",dv(20,72,132,118,"52"))+G("mm",dh(38,118,91,72,72,f.mm?"80":"80 mm"))},
+ x:{mm:"Chizmada chiziqli oʻlchamlar doim millimetrda boʻladi, shuning uchun «mm» yozilmaydi. Faqat 80 yetarli."},
+ o:{k:"Kontur toʻgʻri chizilgan.",oq:"Simmetriya oʻqi shtrix-punktir, toʻgʻri.",a:"24 toʻgʻri yozilgan.",v:"52 toʻgʻri yozilgan: vertikal oʻlcham soni burib yoziladi."}},
+{t:"Asosiy yozuv",vb:"-6 -20 157 62",s:"Chizma burchagidagi asosiy yozuv kattalashtirib koʻrsatilgan. Xato toʻldirilgan katakni bosing.",y:"Pastki qatordagi kataklarga qarang. Qaysi katakda ortiqcha harf bor?",
+ d:function(f,G){return shtamp(0,0,{G:G,m:f.mas?"1:2":"M1:2"})},
+ x:{mas:"Asosiy yozuvda masshtab M harfisiz yoziladi: 1:2. M harfi chizmaning boshqa joylarida yoziladi."},
+ o:{kim:"Kim chizgani, kim tekshirgani va sanasi oʻz joyida.",mak:"Maktab va sinf oʻz joyida yozilgan.",nom:"Detal nomi oʻz joyida yozilgan.",mat:"Material yozilgan, toʻgʻri.",raq:"Chizma raqami toʻgʻri joyda."}},
+{t:"A4 varaq",vb:"-62 -34 334 372",u:2.6,s:"A4 varaqqa hoshiya chizilgan, lekin bir tomonining masofasi notoʻgʻri. Shu tomonni bosing.",y:"Chizmalar tikilib, papkaga solinadi. Qaysi tomonda tikish uchun joy qoldirish kerak?",
+ d:function(f,G){var L=f.ch?20:5;return '<rect width="210" height="297" fill="#f4f8ff" stroke="#8296bd" stroke-width="1"/>'+rc(L,5,205-L,287)+shtamp(60,270,{bosh:1})+
+  G("ch",tx(-30,150,L,{a:"middle",z:7})+ht(-60,40,85,190)+ln(-8,155,L===5?2:10,155,"D"))+G("on",tx(238,150,"5",{z:7})+ht(190,40,80,190)+ln(214,155,207,155,"D"))+G("te",tx(105,-10,"5",{z:7})+ht(0,-32,210,60))+G("pa",tx(105,322,"5",{z:7})+ht(60,250,150,84))},
+ x:{ch:"Chap tomondan 5 emas, 20 mm qoldiriladi, chunki chizma shu tomonidan tikiladi. Qolgan uch tomondan 5 mm."},
+ o:{on:"Oʻng tomon toʻgʻri: 5 mm.",te:"Yuqori tomon toʻgʻri: 5 mm.",pa:"Pastki tomon toʻgʻri, asosiy yozuv ham oʻng burchakda."}},
+{t:"Halqa",s:"Halqaning ikkita aylanasiga oʻlcham qoʻyilgan. Notoʻgʻri belgini bosing.",y:"Oʻlcham chizigʻi aylananing markazidanmi yoki bir chetidan ikkinchi chetigachami oʻtgan?",
+ d:function(f,G){return G("k",ci(72,42,30)+ci(72,42,14))+G("oq",ax(36,42,108,42)+ax(72,6,72,78))+G("r",dia(72,42,14,-35,46,f.r?"Ø28":"R28",17))+G("o",dh(42,102,88,42,42,"Ø60"))},
+ x:{r:"Oʻlcham chizigʻi teshikning bir chetidan ikkinchi chetigacha markaz orqali oʻtgan. Bu radius emas, diametr: Ø28."},
+ o:{k:"Aylanalar yoʻgʻon chiziq bilan toʻgʻri chizilgan.",oq:"Markaz chiziqlari shtrix-punktir, toʻgʻri.",o:"Ø60 toʻgʻri: aylananing butun kengligi oʻlchangan."}},
+{t:"Ichidagi teshik",s:"Metall blokning ichidan yuqoridan pastga teshik ochilgan. Blokka oldidan qaralsa, teshik koʻrinmaydi. Xato chizilgan joyni bosing.",y:"Qaysi chiziqlar tashqaridan koʻrinmaydigan qirralarni bildiradi? Ular qanday chizilishi kerak?",
+ d:function(f,G){var k=f.t?"S":"K";return G("k",rc(45,18,70,52))+G("t",ln(68,18,68,70,k)+ln(92,18,92,70,k))+G("oq",ax(80,12,80,76))+G("o",dh(45,115,85,70,70,"70"))+G("v",dv(18,70,33,45,"52"))},
+ x:{t:"Teshik blok ichida, oldidan koʻrinmaydi. Koʻrinmas kontur shtrix chiziq bilan chiziladi. Yoʻgʻon chizilsa, blok uch boʻlakdan iborat boʻlib oʻqiladi."},
+ o:{k:"Blokning tashqi konturi koʻrinadi, yoʻgʻon chizilgani toʻgʻri.",oq:"Teshik oʻqi shtrix-punktir, toʻgʻri.",o:"Oʻlcham toʻgʻri qoʻyilgan.",v:"Oʻlcham toʻgʻri qoʻyilgan."}},
+{t:"Ortiqcha oʻlcham",s:"Bu chizmada bitta oʻlcham ortiqcha qoʻyilgan. Shu oʻlchamni bosing.",y:"Bir xil masofa ikki marta koʻrsatilmaganmi?",
+ d:function(f,G){return G("k",rc(40,28,84,40))+G("a",ci(82,48,10))+G("oq",ax(34,48,130,48)+ax(82,22,82,74))+(f.q?"":G("q",dh(40,124,16,28,28,"84")))+G("q",dh(40,124,86,68,68,"84"))+G("v",dv(28,68,28,40,"40"))+G("r",dia(82,48,10,-30,22,"Ø20",15))},
+ x:{q:"84 oʻlchami ikki marta yozilgan edi. Har bir oʻlcham chizmada faqat bir marta koʻrsatiladi."},
+ o:{k:"Kontur toʻgʻri.",a:"Teshik toʻgʻri chizilgan.",oq:"Markaz chiziqlari toʻgʻri.",v:"40 bir marta qoʻyilgan, u kerak.",r:"Ø20 bir marta qoʻyilgan, u kerak."}},
+{t:"Kichraytirilgan plastina",s:"Plastinaning haqiqiy uzunligi 120 mm, balandligi 80 mm. U ikki marta kichraytirib chizilgan. Notoʻgʻri oʻlchamni bosing.",y:"Usta detalni chizmadagi son boʻyicha yasaydi. Qaysi son bilan yasasa, detal kichik chiqib qoladi?",
+ d:function(f,G){return G("m",tx(80,10,"M1:2",{z:7}))+G("k",rc(50,22,60,40))+G("u",dh(50,110,78,62,62,f.u?"120":"60"))+G("v",dv(22,62,36,50,"80"))},
+ x:{u:"Chizmada chiziq 60 mm chizilgan, lekin son haqiqiy oʻlchamni bildiradi: 120. Masshtab qanday boʻlmasin, haqiqiy oʻlcham yoziladi."},
+ o:{m:"M1:2 kichraytirish masshtabi, toʻgʻri yozilgan.",k:"Kontur toʻgʻri: 120 × 80 ikki marta kichraytirilgan.",v:"80 haqiqiy balandlik, toʻgʻri."}},
+{t:"Oʻlchamlar tartibi",vb:"0 -14 160 100",s:"Pogʻonali plastinaga ikkita gorizontal oʻlcham notoʻgʻri tartibda qoʻyilgan. Xato joyini bosing.",y:"Qayerda oʻlcham chizigʻi bilan chiqarish chizigʻi kesishib qolgan?",
+ d:function(f,G){var a=f.q?10:0,b=f.q?0:10;return G("k",pa("M36 20H76V44H126V70H36z","K"))+G("q",dh(36,76,a,20,20,"40"))+G("q",dh(36,126,b,20,44,"90"))+G("v",dv(20,70,23,36,"50"))+G("w",dv(44,70,139,126,"26"))},
+ x:{q:"Katta oʻlcham konturga yaqin qoʻyilgani uchun chiziqlar kesishib qolgan. Avval kichik (40), keyin undan tashqarida katta (90) qoʻyiladi."},
+ o:{k:"Kontur toʻgʻri chizilgan.",v:"50 toʻgʻri qoʻyilgan.",w:"26 toʻgʻri qoʻyilgan."}},
+{t:"Chizma shrifti",s:"Soʻz qiya chizma shriftida yozilgan. Bitta harf qolganlariga mos emas. Shu harfni bosing.",y:"Harflarning yon chiziqlariga qarang. Hammasi bir tomonga bir xil ogʻganmi?",
+ d:function(f,G){var x=9,o="";[20,71].forEach(function(y){o+=ln(4,y,156,y,"T")});"CHIZMA".split("").forEach(function(c,i){o+=G("h"+i,harf(c,x+(i===3&&!f.h3?3:0),71,3,i!==3||f.h3)).replace('width="'+(HF[c][0]+1)+'"','width="'+(HF[c][0]+1)+'"');x+=(HF[c][0]+2)*3});return o.replace(/M4 20L156 20/g,"M4 41L156 41")},
+ x:{h3:"Z harfi tik yozilgan edi. Qiya shriftda hamma harf bir xil, 75° qiyalikda yoziladi."},o:{h0:"C harfi 75° qiya yozilgan, toʻgʻri.",h1:"H harfi 75° qiya yozilgan, toʻgʻri.",h2:"I harfi 75° qiya yozilgan, toʻgʻri.",h4:"M harfi 75° qiya yozilgan, toʻgʻri.",h5:"A harfi oʻrta chizigʻiga nisbatan 75° qiya, toʻgʻri."}},
+{t:"Muntazam oltiburchak",s:"Aylanaga muntazam oltiburchak chizilgan, lekin bitta uchi notoʻgʻri belgilangan. Shu uchini bosing.",y:"Tomonlarini koʻz bilan solishtiring. Qaysi biri uzunroq, qaysi biri qisqaroq?",
+ d:function(f,G){var P=[0,60,120,180,240,300].map(function(a,i){return pol(80,50,38,-(a+(i===2&&!f.p2?-17:0)))}),o=ci(80,50,38,"T")+ax(36,50,124,50)+ax(80,6,80,94);P.forEach(function(p,i){var q=P[(i+1)%6];o+=ln(p[0],p[1],q[0],q[1],"K")});P.forEach(function(p,i){var v=pol(80,50,45.5,-(i*60+(i===2&&!f.p2?-17:0)));o+=G("p"+i,nu(p[0],p[1],i+1,v[0]-p[0],v[1]-p[1]+2)+'<circle class="h" cx="'+(p[0]+v[0])/2+'" cy="'+(p[1]+v[1])/2+'" r="9"/>')});return o},
+ x:{p2:"3-uch siljib qolgan edi. Muntazam oltiburchakning tomoni aylana radiusiga teng, shuning uchun hamma tomoni bir xil chiqishi kerak."},o:{p0:"1-uch toʻgʻri joyda.",p1:"2-uch toʻgʻri joyda. Undan keyingi tomonga qarang.",p3:"4-uch toʻgʻri joyda. Undan oldingi tomonga qarang.",p4:"5-uch toʻgʻri joyda.",p5:"6-uch toʻgʻri joyda."}},
+{t:"Uchta xato",s:"Bu chizmada uchta xato bor. Hammasini toping.",y:"Uch narsani tekshiring: kontur hamma joyda bir xil yoʻgʻonmi, oʻlcham chiziqlari ingichkami, belgilar toʻgʻrimi?",
+ d:function(f,G){return G("k",pa("M40 70V20H108A12 12 0 0 1 120 32V70","K"))+G("p",ln(40,70,120,70,f.p?"K":"T"))+G("a",ci(74,45,11))+G("oq",ax(57,45,91,45)+ax(74,28,74,62))+G("r",rad(108,32,12,-45,f.r?"R12":"Ø12"))+G("d",dia(74,45,11,-30,24,"Ø22",14))+G("o",dh(40,120,86,70,70,"80",f.o?"D":"K"))+G("v",dv(20,70,27,40,"50"))},
+ x:{p:"Pastki qirra ingichka chizilgan edi. Kontur chiziqlarining hammasi bir xil yoʻgʻonlikda boʻladi.",r:"Yumaloqlangan burchak toʻliq aylana emas, yoy. Yoyga radius belgisi qoʻyiladi: R12.",o:"Oʻlcham chizigʻi yoʻgʻon chizilgan edi. U ingichka tutash chiziq bilan chiziladi, shunda kontur bilan adashtirilmaydi."},
+ o:{k:"Konturning bu qismi yoʻgʻon, toʻgʻri.",a:"Teshik toʻgʻri chizilgan.",oq:"Markaz chiziqlari toʻgʻri.",d:"Ø22 toʻgʻri: teshik toʻliq aylana.",v:"50 toʻgʻri qoʻyilgan."}}
+];
+
+/* ================= 2. NIMA YETISHMAYDI ================= */
+function wav(x,y1,y2){var h=(y2-y1)/3,d="M"+x+" "+y1;for(var i=0;i<3;i++)d+="c"+(i%2?-5:5)+" "+h*.35+" "+(i%2?-5:5)+" "+h*.65+" 0 "+h;return pa(d,"W")}
+function gp(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="#ffd34d" stroke-width="'+3.4*U+'" opacity=".65"/>'}
+var X2=[
+{t:"Val oʻrtasida",s:"Bu pogʻonali val tokarlik dastgohida aylantirib yasaladi. Sariq joyda qaysi chiziq boʻlishi kerak?",l:["K","O","S","W"],a:1,
+ d:function(f){return pa("M30 34H62V24H112V34H134V62H112V72H62V62H30zM62 34V62M112 34V62","K")+(f?ax(23,48,141,48):gp(23,48,141,48)+qm(87,48))+dh(30,134,88,62,62,"104")},
+ g:"Toʻgʻri. Val shu oʻq atrofida aylanadi. Oʻq chizigʻi shtrix-punktir boʻladi va konturdan 3–5 mm chiqib turadi.",w:["Yoʻgʻon chiziq qirrani bildiradi. Val oʻrtasida qirra yoʻq.","","Shtrix chiziq koʻrinmas qirrani bildiradi. Bu yerda esa valning oʻqi kerak.","Toʻlqin chiziq uzib tasvirlangan joyda ishlatiladi."]},
+{t:"Bitta aylana",s:"Yumaloq qopqoqning kengligi oʻlchangan. 60 sonidan oldin qaysi belgi turadi?",o:["R","□","Ø","°"],a:2,
+ d:function(f){return ci(80,42,30)+ax(44,42,116,42)+ax(80,6,80,78)+dh(50,110,90,42,42,f?"Ø60":"60")+(f?"":qm(70,85.8,4.2))},
+ g:"Toʻgʻri. Aylana bir chetidan ikkinchi chetigacha oʻlchangan, bu diametr: Ø60.",w:["R markazdan chetgacha boʻlgan masofa. Bu yerda butun kenglik olingan.","□ kvadratni bildiradi, qopqoq esa yumaloq.","","° burchakni bildiradi."]},
+{t:"Yumaloq burchak",s:"Telefon gʻilofining burchagi yumaloqlangan. 14 sonidan oldin qaysi belgi turadi?",o:["Ø","R","°","□"],a:1,
+ d:function(f){return pa("M50 82V18H92A14 14 0 0 1 106 32V82","K")+wavh(50,106,82)+rad(92,32,14,-45,f?"R14":"")+(f?"":ln(126,12.2,136,12.2,"D")+tx(129,10.8,"14")+qm(118.5,7.4,4))},
+ g:"Toʻgʻri. Burchak toʻliq aylana emas, yoy. Yoyga radius qoʻyiladi: R14.",w:["Ø toʻliq aylanaga qoʻyiladi. Bu yerda aylananing choragi.","","° burchak kattaligini bildiradi, yoyni emas.","□ kvadratni bildiradi."]},
+{t:"Toʻrtta teshik",s:"Plastinada diametri 10 mm boʻlgan bir xil teshiklar bor. Bitta yozuv hammasini bildirishi kerak. Nima yetishmaydi?",o:["4 mm","4 tesh.","R4","M4"],a:1,
+ d:function(f){var o=rc(40,18,80,56);[[54,32],[106,32],[54,60],[106,60]].forEach(function(p){o+=ci(p[0],p[1],5)+ln(p[0]-9,p[1],p[0]+9,p[1],"T")+ln(p[0],p[1]-9,p[0],p[1]+9,"T")});return o+ln(109.5,28.5,122,12,"D")+ln(122,12,f?154:154,12,"D")+ar(109.5,28.5,127)+(f?tx(138,10.4,"4 tesh. Ø10",{z:5}):tx(146,10.4,"Ø10",{z:5})+qm(130,7,4))},
+ g:"Toʻgʻri: 4 tesh. Ø10. Bir xil teshiklarga alohida-alohida oʻlcham qoʻyilmaydi.",w:["mm chizmada yozilmaydi, teshiklar soni ham bilinmaydi.","","R4 radiusni bildiradi. Bizga teshiklar soni kerak.","Bu yozuv teshiklar sonini bildirmaydi."]},
+{t:"Quti yoyilmasi",s:"Karton qutining yoyilmasi. Sariq joylar kesilmaydi, buklanadi. Ular qaysi chiziq bilan chiziladi?",l:["K","S","F","W"],a:2,
+ d:function(f){var o=pa("M22 38H52V12H82V38H142V66H82V92H52V66H22z","K"),B=[[52,38,52,66],[82,38,82,66],[112,38,112,66],[52,38,82,38],[52,66,82,66]];B.forEach(function(b){o+=f?ln(b[0],b[1],b[2],b[3],"F"):gp(b[0],b[1],b[2],b[3])});return o+(f?"":qm(67,52))},
+ g:"Toʻgʻri. Yoyilmada buklanadigan joylar ikki nuqtali shtrix-punktir bilan chiziladi.",w:["Yoʻgʻon chiziq bu yerda kesiladigan chetni bildiradi. Usta kartonni kesib yuboradi.","Shtrix chiziq koʻrinmas konturni bildiradi.","","Toʻlqin chiziq uzib tasvirlangan joyda ishlatiladi."]},
+{t:"Uzun quvur",s:"Uzunligi 900 mm boʻlgan bir xil quvur qogʻozga sigʻmadi, oʻrtasi tashlab ketildi. Uzilgan joylar qaysi chiziq bilan chiziladi?",l:["W","O","K","S"],a:0,
+ d:function(f){return pa("M70 34H26V62H70M90 34H134V62H90","K")+ax(20,48,140,48)+(f?wav(70,34,62)+wav(90,34,62):gp(70,34,70,62)+gp(90,34,90,62)+qm(80,48))+dh(26,134,80,62,62,"900")+dv(34,62,14,26,"Ø40")},
+ g:"Toʻgʻri. Uzilgan joy tutash toʻlqin chiziq bilan chiziladi. Oʻlcham esa toʻliq yoziladi: 900.",w:["","Shtrix-punktir oʻq chizigʻi, u quvur oʻrtasida bor.","Yoʻgʻon chiziq bilan yopilsa, ikkita kalta quvur boʻlib oʻqiladi.","Shtrix chiziq koʻrinmas konturni bildiradi."]},
+{t:"Bitta oʻlcham yetarli",s:"Plastinaga faqat bitta oʻlcham qoʻyilgan, balandligi yozilmagan. Qaysi belgi qoʻyilsa, shu yetarli boʻladi?",o:["Ø","□","R","°"],a:1,
+ d:function(f){return rc(54,14,52,52)+ci(80,40,10)+ax(48,40,112,40)+ax(80,8,80,72)+dh(54,106,82,66,66,f?"□52":"52")+(f?"":qm(71,77.8,4.2))},
+ g:"Toʻgʻri. □52 plastina kvadrat ekanini, ikkala tomoni ham 52 ekanini bildiradi.",w:["Ø aylanaga qoʻyiladi, plastinaning cheti esa toʻgʻri chiziqli.","","R yoyga qoʻyiladi.","° burchakni bildiradi, tomon uzunligini emas."]},
+{t:"Masshtabni toping",vb:"-8 -8 161 100",s:"Plastinaning haqiqiy uzunligi 120 mm. Chizmada u 60 mm qilib chizilgan. Asosiy yozuvga qaysi masshtab yoziladi?",o:["2:1","M1:2","1:2","1:1"],a:2,
+ d:function(f){return rc(42,4,60,32)+dh(42,102,50,36,36,"120")+shtamp(0,64,{q:!f,m:"1:2"})},
+ g:"Toʻgʻri. Detal ikki marta kichraytirilgan: 1:2. Asosiy yozuvda M harfi yozilmaydi.",w:["2:1 kattalashtirish. Unda chizma detaldan katta chiqardi.","Son toʻgʻri, lekin asosiy yozuvda M harfi yozilmaydi.","","1:1 boʻlsa, chizmada ham 120 mm chizilardi."]},
+{t:"Soat gʻildiragi",s:"Soat ichidagi gʻildirakning haqiqiy diametri 8 mm. U M10:1 da, oʻn marta kattalashtirib chizilgan. Chizmaga qanday oʻlcham yoziladi?",o:["Ø80","Ø10","Ø0,8","Ø8"],a:3,
+ d:function(f){var d="",n=18;for(var i=0;i<n;i++){[[-6,25],[-3.4,31],[3.4,31],[6,25]].forEach(function(q){var p=pol(80,42,q[1],i*20+q[0]);d+=(d?"L":"M")+p[0].toFixed(2)+" "+p[1].toFixed(2)})}return tx(30,12,"M10:1",{z:7})+pa(d+"z","K")+ci(80,42,7)+ax(44,42,116,42)+ax(80,6,80,78)+dh(49,111,90,42,42,f?"Ø8":" ")+(f?"":qm(80,84.5,4.4))},
+ g:"Toʻgʻri. Gʻildirak katta chizilgan boʻlsa ham, usta uni 8 mm qilib yasaydi. Haqiqiy oʻlcham yoziladi: Ø8.",w:["80 mm chizmadagi kattalik. Shunday yasalsa, gʻildirak soatga sigʻmaydi.","10 masshtab soni, detal oʻlchami emas.","Oʻlcham masshtabga boʻlinmaydi, haqiqiysi yoziladi.",""]},
+{t:"Shrift oʻlchami",s:"Bosh harfning balandligi 10 mm. Bu qaysi oʻlchamli shrift?",o:["5","7","14","10"],a:3,
+ d:function(f){var o="";for(var i=0;i<=10;i++)o+='<path d="M52 '+(18+i*6)+'H100" stroke="#b9c8e6" stroke-width=".3"/>';for(i=0;i<=8;i++)o+='<path d="M'+(52+i*6)+' 18V78" stroke="#b9c8e6" stroke-width=".3"/>';return o+harf("H",58,78,6,0)+dv(18,78,36,52,"10")+(f?tx(128,50,"10-shrift",{z:8,c:INK}):qm(122,48,8))},
+ g:"Toʻgʻri. Shrift oʻlchami bosh harfning balandligiga teng: 10 mm boʻlsa, 10-shrift.",w:["5-shriftda bosh harf balandligi 5 mm boʻladi.","7-shriftda bosh harf balandligi 7 mm boʻladi.","14-shriftda bosh harf balandligi 14 mm boʻladi.",""]},
+{t:"Shrift qiyaligi",s:"H harfi qiya shriftda yozilgan. Uning asos chizigʻi bilan hosil qilgan burchagi necha gradus?",o:["45°","60°","75°","90°"],a:2,
+ d:function(f){return ln(20,80,140,80,"T")+harf("H",56,80,6,1)+ln(56+36+16,80,56+36+16+20,80-20/Math.tan(15*Math.PI/180),"D").replace("L128","L"+(108+17.15)).replace(/ 5\.35\d*/g," 16")+pa("M134 80A26 26 0 0 0 "+(108+26*Math.cos(75*Math.PI/180))+" "+(80-26*Math.sin(75*Math.PI/180)),"D")+(f?tx(139,62,"75°",{z:7}):qm(138,58))},
+ g:"Toʻgʻri. Qiya chizma shriftida harflar 75° burchak ostida yoziladi.",w:["45° juda yotiq boʻlardi. Chizmadagi harf tikka yaqin.","60° ham yotiqroq. Harf 90° ga yaqinroq turibdi.","","90° boʻlsa, harf tik turardi. Bu harf esa qiya."]},
+{t:"Oltita teng boʻlak",s:"Radiusi R boʻlgan aylanani sirkul bilan olti teng boʻlakka boʻlish kerak. 1-nuqtadan yoy chizish uchun sirkul qancha ochiladi?",o:["2R","R","R/2","3R"],a:1,
+ d:function(f){var o=ci(80,50,36)+ax(38,50,122,50)+ax(80,8,80,92)+nu(116,50,"1",7,-3)+nu(80,50,"O",-5,-3);if(!f)return o+ln(80,50,98,18.82,"D")+tx(84,32,"R",{z:7})+qm(134,30);
+  return o+pa("M"+pol(116,50,36,-105)+"A36 36 0 0 0 "+pol(116,50,36,-135),"T")+pa("M"+pol(116,50,36,105)+"A36 36 0 0 1 "+pol(116,50,36,135),"T")+nu(98,18.82,"2",4,-4)+nu(98,81.18,"6",4,8)+ln(116,50,98,18.82,"D")+tx(101,40,"R",{z:7})},
+ g:"Toʻgʻri. Sirkul aylana radiusiga teng ochiladi. Muntazam oltiburchakning tomoni ham R ga teng.",w:["2R aylananing diametri. Unda yoy qarama-qarshi nuqtaga tushadi.","","R/2 bilan boʻlinsa, boʻlaklar oltitadan koʻp chiqadi.","3R diametrdan ham katta, yoy aylanani kesmaydi."]}
+];
+function wavh(x1,x2,y){var w=(x2-x1)/4,d="M"+x1+" "+y;for(var i=0;i<4;i++)d+="c"+w*.35+" "+(i%2?-4:4)+" "+w*.65+" "+(i%2?-4:4)+" "+w+" 0";return pa(d,"W")}
+
+/* ================= 3. YASASH TARTIBI ================= */
+/* l: chizg'ich bilan chiziq, c: sirkul bilan yoy [x,y,r,a0,a1], p: nuqta, e: o'chirish, R/T: asbobni qo'yish, v: tayyor svg */
+var r3=Math.sqrt(3)/2;
+var X3=[
+{t:"Kesmani teng ikkiga boʻlish",vb:"0 -26 160 118",s:"AB kesmani sirkul va chizgʻich bilan teng ikkiga boʻling. Bosqichlarni tartib bilan bosing.",g:"",
+ q:[{t:"AB kesma chiziladi.",h:"Avval boʻlinadigan kesmaning oʻzi kerak.",a:[{l:[45,50,115,50],k:"K"},{p:[45,50,"A",-6,2]},{p:[115,50,"B",6,2]}]},
+ {t:"Sirkul kesmaning yarmidan kattaroq ochilib, A nuqtadan ikki tomonga yoylar chiziladi.",h:"Yoy chizish uchun avval A va B nuqtalar boʻlishi kerak.",a:[{c:[45,50,45,-54,-24]},{c:[45,50,45,54,24]}]},
+ {t:"Sirkul ochilishi oʻzgartirilmay, B nuqtadan ham yoylar chiziladi.",h:"«Oʻzgartirilmay» deyilgan. Demak, sirkul undan oldin ochilgan boʻlishi kerak.",a:[{c:[115,50,45,234,204]},{c:[115,50,45,126,156]}]},
+ {t:"Yoylar kesishgan nuqtalar tutashtiriladi. Hosil boʻlgan C nuqta kesmaning oʻrtasi.",h:"Tutashtirish uchun avval kesishgan nuqtalar topilishi kerak.",a:[{l:[80,14,80,86],k:"T"},{p:[80,50,"C",6,-3]}]}]},
+{t:"Burchakni teng ikkiga boʻlish",vb:"0 -16 160 110",s:"Berilgan burchakni sirkul va chizgʻich bilan teng ikkiga boʻling. Bosqichlarni tartib bilan bosing.",g:function(){return ln(35,82,130,82)+ln(35,82,35+88*.5,82-88*r3)+nu(35,82,"O",-6,5)},
+ q:[{t:"Burchak uchi O dan ixtiyoriy yoy chiziladi. U tomonlarni 1 va 2 nuqtalarda kesadi.",h:"Hali oʻylab koʻring: yasash burchak uchidan boshlanadi.",a:[{c:[35,82,45,6,-66]},{p:[80,82,"1",3,8]},{p:[35+22.5,82-45*r3,"2",-6,-2]}]},
+ {t:"Sirkul uchi 1 nuqtaga qoʻyilib, burchak ichida yoy chiziladi.",h:"1 nuqta hali yoʻq. U qayerdan hosil boʻladi?",a:[{c:[80,82,34,-56,-90]}]},
+ {t:"Shu ochilish bilan 2 nuqtadan ham yoy chiziladi. Yoylar K nuqtada kesishadi.",h:"«Shu ochilish bilan» deyilgan. Undan oldin 1 nuqtadan yoy chizilgan boʻlishi kerak.",a:[{c:[57.5,43.03,34,-4,30]},{p:function(){var d=45*r3+Math.sqrt(34*34-22.5*22.5);return [35+d*r3,82-d*.5,"K",5,12]}}]},
+ {t:"O va K nuqtalar tutashtiriladi. Bu chiziq burchakni teng ikkiga boʻladi.",h:"K nuqta hali topilmagan.",a:[{l:[35,82,35+100*r3,32],k:"K"}]}]},
+{t:"Perpendikulyar chiziq",s:"M nuqtadan a chiziqqa chizgʻich va uchburchakli chizgʻich bilan perpendikulyar tushiring. Bosqichlarni tartib bilan bosing.",g:function(){return ln(20,72,142,72)+tx(146,71,"a",{z:7})+nu(104,24,"M",6,-1)},
+ q:[{t:"Chizgʻich a chiziqqa taqab qoʻyiladi va qoʻl bilan bosib turiladi.",h:"Avval qoʻzgʻalmaydigan yoʻnaltiruvchi kerak.",a:[{R:[14,72,0]}]},
+ {t:"Uchburchakli chizgʻichning bir kateti chizgʻichga taqaladi.",h:"Uchburchak nimaga taqaladi? Uni ushlab turadigan asbob hali qoʻyilmagan.",a:[{T:[46,72]}]},
+ {t:"Uchburchak chizgʻich boʻylab surilib, ikkinchi kateti M nuqtaga keltiriladi.",h:"Surishdan oldin uchburchak chizgʻichga taqalgan boʻlishi kerak.",a:[{T:[104,72]}]},
+ {t:"Shu katet boʻylab M nuqtadan a chiziqqacha chiziq oʻtkaziladi.",h:"Uchburchakning kateti hali M nuqtaga yetib kelmagan.",a:[{l:[104,24,104,72],k:"K",n:1},{x:1},{v:function(){return pa("M99 72V67H104","T")}}]}]},
+{t:"Muntazam oltiburchak",vb:"0 -30 160 128",s:"Aylanaga muntazam oltiburchak yasang. Bosqichlarni tartib bilan bosing.",g:"",
+ q:[{t:"Oʻzaro perpendikulyar markaz chiziqlari oʻtkaziladi.",h:"Avval aylananing markazi belgilanishi kerak.",a:[{l:[36,50,124,50],k:"O"},{l:[80,6,80,94],k:"O"},{p:[80,50,"O",-5,-3]}]},
+ {t:"Markazdan R radiusli aylana chiziladi.",h:"Sirkul uchi qayerga qoʻyiladi? Markaz hali yoʻq.",a:[{c:[80,50,37,0,-360]},{p:[117,50,"1",6,-3]},{p:[43,50,"4",-6,-3]}]},
+ {t:"Sirkul ochilishi oʻzgartirilmay, 1 va 4 nuqtalardan aylanani kesuvchi yoylar chiziladi.",h:"1 va 4 nuqtalar aylanada yotadi. Aylana hali chizilmagan.",a:[{c:[117,50,37,-108,-132]},{c:[117,50,37,108,132]},{c:[43,50,37,-72,-48]},{c:[43,50,37,72,48]},{p:[98.5,50-37*r3,"2",10,0]},{p:[61.5,50-37*r3,"3",-10,0]},{p:[61.5,50+37*r3,"5",-10,4]},{p:[98.5,50+37*r3,"6",10,4]}]},
+ {t:"Olti nuqta ketma-ket tutashtiriladi.",h:"Hali olti nuqtaning hammasi topilmagan.",a:[0,1,2,3,4,5].map(function(i){return{l:pol(80,50,37,-60*i).concat(pol(80,50,37,-60*(i+1))),k:"K"}})}]},
+{t:"A4 varaqni tayyorlash",vb:"-70 -20 350 337",u:2.4,s:"A4 varaqqa hoshiya va asosiy yozuv joyini chizing. Bosqichlarni tartib bilan bosing.",g:"",
+ q:[{t:"A4 varaq (210 × 297 mm) tik holda qoʻyiladi.",h:"Avval qogʻozning oʻzi kerak.",a:[{v:function(){return '<rect width="210" height="297" fill="#eaf1fd" stroke="#8296bd" stroke-width="1"/>'}}]},
+ {t:"Chapdan 20 mm, qolgan tomonlardan 5 mm oʻlchab, hoshiya ingichka chiziladi.",h:"Hoshiya varaq chetidan oʻlchanadi. Varaq hali qoʻyilmagan.",a:[{l:[20,5,205,5],i:"a"},{l:[20,292,20,5],i:"b"},{l:[205,292,205,5],i:"c"},{l:[20,292,205,292],i:"d"}]},
+ {t:"Hoshiyaning pastki oʻng burchagida 145 × 22 mm joy ingichka chiziq bilan ajratiladi.",h:"Asosiy yozuv hoshiyaga taqalib turadi. Hoshiya hali chizilmagan.",a:[{l:[60,270,205,270],i:"e"},{l:[60,292,60,270],i:"f"}]},
+ {t:"Hoshiya va asosiy yozuv chiziqlari yoʻgʻon qilib bostiriladi.",h:"Bostirish doim oxirida. Avval hamma chiziq ingichka chizib olinadi.",a:[{l:[20,5,205,5],k:"K"},{l:[20,292,20,5],k:"K"},{l:[205,292,205,5],k:"K"},{l:[20,292,205,292],k:"K"},{l:[60,270,205,270],k:"K"},{l:[60,292,60,270],k:"K"}]}]},
+{t:"Detal chizmasini chizish",vb:"0 -10 160 104",s:"Oʻyigʻi va teshigi bor plastinaning chizmasini chizing. Bosqichlarni tartib bilan bosing.",g:"",
+ q:[{t:"Simmetriya oʻqi va teshikning markaz chizigʻi oʻtkaziladi.",h:"Simmetrik detal chetidan emas, oʻrtasidan boshlanadi.",a:[{l:[80,8,80,78],k:"O"},{l:[62,54,98,54],k:"O"}]},
+ {t:"Gabarit toʻrtburchak (80 × 56) oʻqning ikki tomoniga teng qoʻyib, ingichka chiziladi.",h:"Gabarit oʻqqa nisbatan oʻlchanadi. Oʻq hali yoʻq.",a:[{l:[40,16,66,16],i:"a"},{l:[66,16,94,16],i:"b"},{l:[94,16,120,16],i:"c"},{l:[40,72,40,16],i:"d"},{l:[120,72,120,16],i:"e"},{l:[40,72,120,72],i:"f"}]},
+ {t:"Oʻyiq va teshik ingichka chiziq bilan chiziladi.",h:"Oʻyiq gabaritdan kesib olinadi. Gabarit hali chizilmagan.",a:[{l:[66,34,66,16],i:"g"},{l:[94,34,94,16],i:"h"},{l:[66,34,94,34],i:"j"},{c:[80,54,10,0,-360],i:"k"}]},
+ {t:"Oʻyiq ustidagi ortiqcha chiziq oʻchirgʻich bilan oʻchiriladi.",h:"Hali ortiqcha chiziq yoʻq. U qachon paydo boʻladi?",a:[{e:"b",m:[66,16,94,16]}]},
+ {t:"Chizma bostiriladi: avval aylana, keyin toʻgʻri chiziqlar.",h:"Bostirishdan oldin ortiqcha chiziqlar oʻchirilgan boʻlishi kerak.",a:[{c:[80,54,10,0,-360],k:"K"}].concat([[40,16,66,16],[66,34,94,34],[94,16,120,16],[40,72,120,72],[40,72,40,16],[66,34,66,16],[94,34,94,16],[120,72,120,16]].map(function(l){return{l:l,k:"K"}}))},
+ {t:"Oʻlchamlar qoʻyiladi.",h:"Oʻlchamlar tayyor konturga qoʻyiladi. Kontur hali bostirilmagan.",a:[{v:function(){return dh(40,120,87,72,72,"80")}},{v:function(){return dv(16,72,28,40,"56")}},{v:function(){return dh(66,94,6,16,16,"28")}},{v:function(){return dv(16,34,132,120,"18").replace("M120 34","M94 34")}},{v:function(){return dia(80,54,10,-30,25,"Ø20",14)}}]}]}
+];
+
+/* ---------- ovoz ---------- */
+var AC;function snd(k){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
+ (k?[523,659,784]:[196,165]).forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain(),s=t+i*.09;o.type=k?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+.27)})}catch(e){}}
+function scr(d){try{var n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.min(1,i/800,(n-i)/800);var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=3200;g.gain.value=.05;s.connect(f).connect(g).connect(AC.destination);s.start()}catch(e){}}
+
+/* ---------- boshqaruv ---------- */
+var DATA=[X1,X2,X3],g=0,n=[0,0,0],done=[{},{},{}],T,fx,solved,seq,ink,tool,run=0;
+try{var sv=JSON.parse(localStorage.getItem("m8t"));if(sv&&sv.length===3)done=sv}catch(e){}
+function save(){done[g][n[g]]=1;try{localStorage.setItem("m8t",JSON.stringify(done))}catch(e){}nums()}
+function say(t,c){$("#fb").textContent=t;$("#fb").className=c||"";if(g===2&&c&&innerWidth<=860){$("#shart").textContent=t;$("#shart").style.color=c==="b"?"#a51825":"#0b6b3a"}else $("#shart").style.color=""}
+function nums(){$("#nums").innerHTML=DATA[g].map(function(_,i){return '<button data-i="'+i+'" class="'+(done[g][i]?"ok":"")+'" aria-pressed="'+(i===n[g])+'" aria-label="'+(i+1)+"-topshiriq"+(done[g][i]?", bajarilgan":"")+'">'+(i+1)+'</button>'}).join("")}
+function open_(){run++;T=DATA[g][n[g]];U=T.u||1;fx={};solved=false;seq=[];ink=[];tool={};
+ document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.g===g)});nums();
+ $("#dr").setAttribute("class","");$("main").className=g===2?"y":"";$("#dr").setAttribute("viewBox",T.vb||VB);$("#shart").textContent=T.s;$("#ttl").textContent=T.t;$("#opts").innerHTML="";$("#opts").className="";
+ $("#hint").hidden=g!==0;$("#again").hidden=true;$("#nx").hidden=true;
+ if(g===0){draw1();say(left()>1?"Topildi: 0 / "+left():"Xato deb oʻylagan joyingizni chizmaning oʻzida bosing.")}
+ if(g===1){$("#dr").innerHTML=T.d(false);var L=T.l||T.o;$("#opts").className=T.l?"":"two";$("#opts").innerHTML=L.map(function(v,i){return '<button data-o="'+i+'">'+(T.l?lsvg(v)+LINE[v][0]:v)+'</button>'}).join("");say("Toʻgʻri javobni tanlang.")}
+ if(g===2){var o=T.q.map(function(_,i){return i});do{for(var i=o.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=o[i];o[i]=o[j];o[j]=t}}while(o[0]===0||o.every(function(v,i){return v===i}));
+  $("#opts").innerHTML=o.map(function(i){return '<button data-q="'+i+'"><i></i><span>'+T.q[i].t+'</span></button>'}).join("");paint();say("Birinchi bosqichni toping.")}}
+function left(){return Object.keys(T.x).length}
+function draw1(nk){$("#dr").innerHTML=T.d(fx,function(k,s){return '<g data-k="'+k+'" tabindex="0" role="button" aria-label="Chizma qismi"'+(k===nk?' class="new"':'')+'>'+s+'</g>'})}
+function finish(m){solved=true;$("#dr").setAttribute("class","fin");save();snd(1);$("#nx").hidden=false;$("#hint").hidden=true;$("#again").hidden=false;
+ var all=DATA[g].every(function(_,i){return done[g][i]});say(m+(all?" Bu boʻlimdagi hamma topshiriq bajarildi!":""),"g")}
+function tap(k){if(g!==0||solved)return;
+ if(T.x[k]&&!fx[k]){fx[k]=1;draw1(k);var c=Object.keys(fx).length,N=left();if(c===N)finish((N>1?c+" / "+N+". ":"")+T.x[k]);else{snd(1);say("Topildi: "+c+" / "+N+". "+T.x[k],"g")}}
+ else if(fx[k])say("Bu xato topildi. Qolganlarini qidiring.");else{snd(0);say(T.o[k]||"Bu joyi toʻgʻri.")}}
+$("#dr").addEventListener("click",function(e){var k=e.target.closest("[data-k]");if(k)tap(k.dataset.k)});
+$("#dr").addEventListener("keydown",function(e){var k=e.target.closest&&e.target.closest("[data-k]");if(k&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tap(k.dataset.k)}});
+$("#opts").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;
+ if(b.dataset.o!=null){if(solved)return;var i=+b.dataset.o;if(i===T.a){b.className="good";$("#dr").innerHTML=T.d(true);finish(T.g)}else{b.className="bad";b.disabled=true;snd(0);say(T.w[i]+" Yana urinib koʻring.","b")}}
+ else{if(solved)return;var q=+b.dataset.q;if(q===seq.length){seq.push(q);b.className="good";b.disabled=true;b.querySelector("i").textContent=q+1;snd(1);var last=seq.length===T.q.length;say(last?"":"Toʻgʻri. Endi keyingi bosqichni toping.","g");if(last)finish("Barakalla! Tartib toʻgʻri. «Qaytadan» ni bossangiz, yana yasab koʻrasiz.");play(T.q[q].a)}
+  else{snd(0);say(T.q[q].h,"b")}}});
+$("#nums").addEventListener("click",function(e){var b=e.target.closest("button");if(b){n[g]=+b.dataset.i;open_()}});
+document.querySelector("nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b){g=+b.dataset.g;open_()}});
+$("#hint").onclick=function(){say(T.y)};
+$("#again").onclick=open_;
+$("#nx").onclick=function(){if(n[g]<DATA[g].length-1)n[g]++;else{var f=DATA[g].findIndex(function(_,i){return !done[g][i]});if(f>=0)n[g]=f;else{g=(g+1)%3;n[g]=0}}open_();if(innerWidth<=860)$("#nums").scrollIntoView()};
+$("#qr").onclick=function(){$("#big").hidden=false;$("#big").focus()};$("#big").onclick=function(){$("#big").hidden=true;$("#qr").focus()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#big").hidden=true});
+
+/* ---------- yasash animatsiyasi ---------- */
+function ruler(x,y,a,len){var s='<g transform="translate('+x+' '+y+') rotate('+a+') scale('+U+')"><rect x="-6" width="'+(len+12)+'" height="13" y=".4" rx="1" fill="#ffd34d" fill-opacity=".72" stroke="#a87800" stroke-width=".4"/><path d="';for(var i=0;i<=len;i+=2)s+="M"+i+" .4v"+(i%10?2:3.6);return s+'" stroke="#6b4c00" stroke-width=".25"/></g>'}
+function tri(x,y){return '<g transform="translate('+x+' '+y+') scale('+U+')"><path fill-rule="evenodd" d="M0 0V-62L-36 0zM-6 -6V-39L-25.2 -6z" fill="#62b8f0" fill-opacity=".62" stroke="#1d6fa5" stroke-width=".5"/></g>'}
+function pen(x,y){return '<g transform="translate('+x+' '+y+') rotate(28) scale('+U+')"><path d="M0 0L-1.8 -6H1.8z" fill="#f2cfa0"/><path d="M0 0L-.6 -2H.6z" fill="#222"/><rect x="-1.8" y="-28" width="3.6" height="22" fill="#c8202f"/><rect x="-1.8" y="-31" width="3.6" height="3" fill="#e9a5ab"/></g>'}
+function comp(cx,cy,px,py){var mx=(cx+px)/2,d=Math.hypot(px-cx,py-cy),H=Math.sqrt(Math.max(200*U*U,52*52*U*U-d*d/4)),ay=(cy+py)/2-H;return '<g stroke-linecap="round" stroke="#4b5c7c" stroke-width="'+2*U+'"><path d="M'+cx+' '+cy+'L'+mx+' '+ay+'"/><path d="M'+px+' '+py+'L'+mx+' '+ay+'"/><path d="M'+mx+' '+ay+'v'+-8*U+'" stroke-width="'+3*U+'"/></g><circle cx="'+mx+'" cy="'+ay+'" r="'+3*U+'" fill="#ffd34d" stroke="#4b5c7c" stroke-width="'+.8*U+'"/><path d="M'+px+' '+py+'l'+(mx-px)*.12+' '+(ay-py)*.12+'" stroke="#c8202f" stroke-width="'+2.2*U+'"/>'}
+function arc(c,f){var a=c[3],b=c[3]+(c[4]-c[3])*f;if(Math.abs(b-a)>=359.9)return "M"+(c[0]+c[2])+" "+c[1]+"a"+c[2]+" "+c[2]+" 0 1 0 "+-2*c[2]+" 0a"+c[2]+" "+c[2]+" 0 1 0 "+2*c[2]+" 0";return "M"+pol(c[0],c[1],c[2],a).join(" ")+"A"+c[2]+" "+c[2]+" 0 "+(Math.abs(b-a)>180?1:0)+" "+(b>a?1:0)+" "+pol(c[0],c[1],c[2],b).join(" ")}
+function paint(cur,tl){$("#dr").innerHTML=(typeof T.g==="function"&&g===2?T.g():"")+ink.map(function(o){return '<g'+(o.op!=null?' opacity="'+o.op+'"':'')+'>'+o.s+'</g>'}).join("")+(cur||"")+(tool.R?ruler(tool.R[0],tool.R[1],tool.R[2],tool.T||tool.R[3]?122:122):"")+(tool.T?tri(tool.T[0],tool.T[1]):"")+(tl||"")}
+var queue=[],busy=false,fast=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,SLOW=1;
+function play(a){var id=run;a.forEach(function(o){queue.push([id,o])});if(!busy)next()}
+function next(){var it=queue.shift();if(!it){busy=false;return}if(it[0]!==run){next();return}busy=true;step(it[1],it[0])}
+function step(o,id){
+ var end=function(s){if(s)ink.push({s:s,i:o.i});paint();if(fast)next();else setTimeout(next,130)};
+ if(o.x){tool={};return end()}
+ if(o.p){var P=typeof o.p==="function"?o.p():o.p;return end(nu.apply(null,P))}
+ if(o.v)return end(o.v());
+ var D=900,fn,fin;
+ if(o.l){var l=o.l,L=Math.hypot(l[2]-l[0],l[3]-l[1]),an=Math.atan2(l[3]-l[1],l[2]-l[0])*180/Math.PI;D=350+L/U*8;
+  fin=o.k==="O"?ax(l[0],l[1],l[2],l[3]):ln(l[0],l[1],l[2],l[3],o.k||"T");
+  fn=function(f){var x=l[0]+(l[2]-l[0])*f,y=l[1]+(l[3]-l[1])*f;paint(o.k==="O"?pa("M"+l[0]+" "+l[1]+"L"+x+" "+y,"O",(5-L/2/U+1400)%14*U):ln(l[0],l[1],x,y,o.k||"T"),(o.n?"":ruler(l[0],l[1],an,L/U))+pen(x,y))}}
+ if(o.c){var c=o.c;D=500+Math.abs(c[4]-c[3])*5;fin=pa(arc(c,1),o.k||"T");fn=function(f){var p=pol(c[0],c[1],c[2],c[3]+(c[4]-c[3])*f);paint(f>.004?pa(arc(c,f),o.k||"T"):"",comp(c[0],c[1],p[0],p[1]))}}
+ if(o.e){var m=o.m,t=ink.find(function(q){return q.i===o.e});D=1400;fn=function(f){t.op=1-f;var x=m[0]+(m[2]-m[0])*(.5+.5*Math.sin(f*Math.PI*5-Math.PI/2)),y=m[1];paint("",'<g transform="translate('+x+' '+(y-3)+') rotate(-18)"><rect x="-8" y="-5" width="16" height="9" rx="2" fill="#f3f5fa" stroke="#4b5c7c" stroke-width=".5"/><rect x="0" y="-5" width="8" height="9" rx="2" fill="#2f6fd0"/></g>')};var e0=end;end=function(){ink=ink.filter(function(q){return q!==t});e0()}}
+ if(o.R){fn=function(f){tool.R=[o.R[0],o.R[1]+18*(1-f),0];paint()}}
+ if(o.T){var a0=tool.T||[o.T[0],o.T[1]-34];fn=function(f){tool.T=[a0[0]+(o.T[0]-a0[0])*f,a0[1]+(o.T[1]-a0[1])*f];paint()};D=1300}
+ if(fast||SLOW===0){fn(1);return end(fin)}
+ if(o.l||o.c)scr(D/1000);
+ var t0=performance.now();(function fr(t){if(id!==run){next();return}var f=Math.max(0,Math.min(1,(t-t0)/D));fn(f);if(f<1)requestAnimationFrame(fr);else end(fin)})(t0)}
+open_();
+</script>
+</body>
+</html>
